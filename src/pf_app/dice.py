@@ -39,10 +39,17 @@ class DiceNotation(pydantic.BaseModel):
         return cls(num_dice=num_dice, sides=sides)
 
 
-class Die:
+class _Die:
     """A class representing a single die with a specified number of sides."""
 
     def __init__(self, sides: int):
+        # Because I cannot guarantee that this class will never be instantiated
+        # directly, I will validate the number of sides here as well.
+        if sides not in VALID_DICE_SIDES:
+            raise ValueError(
+                f"Invalid number of sides: {sides}. Valid options are: {VALID_DICE_SIDES}"
+            )
+
         self.sides = sides
 
     def roll(self) -> int:
@@ -55,7 +62,7 @@ class Dice:
     def __init__(self, notation: DiceNotation):
         self.num_dice = notation.num_dice
         self.sides = notation.sides
-        self.die = Die(notation.sides)
+        self._die = _Die(notation.sides)
 
     def roll(self) -> list[int]:
-        return [self.die.roll() for _ in range(self.num_dice)]
+        return [self._die.roll() for _ in range(self.num_dice)]

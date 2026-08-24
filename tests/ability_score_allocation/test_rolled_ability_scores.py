@@ -1,4 +1,4 @@
-from pf_app.character import rolled_ability_scores
+from pf_app.ability_score_allocation import rolled_ability_scores
 
 
 # Test roll_ability_score function

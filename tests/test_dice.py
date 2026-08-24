@@ -1,6 +1,6 @@
 import pytest
 
-from pf_app.dice import Dice, DiceNotation, Die
+from pf_app.dice import Dice, DiceNotation, _Die
 
 
 # Test cases for DiceNotation
@@ -43,17 +43,17 @@ def test_dice_notation_from_string_invalid_format():
         DiceNotation.from_string("invalid")
 
 
-# Test cases for Die
+# Test cases for _Die
 @pytest.mark.parametrize("sides", [4, 6, 8, 10, 12, 20])
 def test_die_sides(sides):
-    die = Die(sides=sides)
+    die = _Die(sides=sides)
 
     assert die.sides == sides
 
 
 @pytest.mark.parametrize("sides", [4, 6, 8, 10, 12, 20])
 def test_die_roll_range(sides):
-    die = Die(sides=sides)
+    die = _Die(sides=sides)
     roll_result = die.roll()
 
     assert 1 <= roll_result <= sides
