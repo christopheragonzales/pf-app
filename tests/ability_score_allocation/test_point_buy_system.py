@@ -52,7 +52,7 @@ def test_lowering_ability_score_refunds_points():
     assert session.points == 14
 
 
-def test_score_cannot_cannot_exceed_maximum():
+def test_score_cannot_exceed_maximum():
     session = PointBuySystem()
 
     with pytest.raises(ValueError):

@@ -10,6 +10,7 @@ class PointBuySystem:
         self.ability_score_costs = pf_app.io.yaml_loaders.load_point_buy_adjustments()
         self.campaign_points = pf_app.io.yaml_loaders.load_point_buy_campaign_points()
 
+        campaign_type = campaign_type.lower()
         if campaign_type not in self.campaign_points:
             raise ValueError(f"Invalid campaign type: {campaign_type}")
 

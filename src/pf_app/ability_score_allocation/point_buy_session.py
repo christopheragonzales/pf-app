@@ -3,13 +3,15 @@ from pf_app.character.character_sheet import AbilityScores
 
 
 def build_point_buy_session() -> AbilityScores:
-    campign_type = (
+    campagin_type = (
         input("Enter campaign type (low, standard, high, epic (default:standard)): ")
         .strip()
         .lower()
     )
 
-    session = PointBuySystem(campaign_type=campign_type if campign_type else "standard")
+    session = PointBuySystem(
+        campaign_type=campagin_type if campagin_type else "standard"
+    )
 
     while True:
         current_scores = session.current_ability_scores()

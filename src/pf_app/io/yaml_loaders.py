@@ -20,7 +20,7 @@ def load_point_buy_campaign_points() -> dict[str, int]:
 
     with path.open("r", encoding="utf-8") as file:
         content = yaml.safe_load(file)
-        campign_points = content["ability_score_points"]
-        campaign_points = {k.lower(): v for k, v in campign_points.items()}
+        campaign_points = content["ability_score_points"]
+        campaign_points = {k.lower(): v for k, v in campaign_points.items()}
 
         return campaign_points
