@@ -7,5 +7,14 @@ wheels/
 *.egg-info
 .pytest_cache/
 
+# Linter files
+.ruff_cache/
+
+# Testing Notebooks
+*.ipynb_checkpoints
+notebooks
+notebooks/*.ipynb_checkpoints
+notebooks/*.ipynb
+
 # Virtual environments
 .venv

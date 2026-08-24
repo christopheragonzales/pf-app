@@ -1,4 +1,4 @@
-import pf_app.character.assign_ability_scores
+import pf_app.ability_score_allocation.assign_ability_scores
 import pf_app.character.character_sheet
 
 
@@ -22,7 +22,7 @@ def test_generate_rolled_ability_scores(monkeypatch):
     monkeypatch.setattr("builtins.input", lambda _: next(inputs))
 
     # Call the function and get the result
-    result = pf_app.character.assign_ability_scores.generate_rolled_ability_scores(
+    result = pf_app.ability_score_allocation.assign_ability_scores.generate_rolled_ability_scores(
         scores=input_scores.copy()
     )
 
@@ -47,7 +47,7 @@ def test_generate_rolled_ability_scores_rejects_unavailable_score(monkeypatch):
 
     monkeypatch.setattr("builtins.input", lambda _: next(inputs))
 
-    result = pf_app.character.assign_ability_scores.generate_rolled_ability_scores(
+    result = pf_app.ability_score_allocation.assign_ability_scores.generate_rolled_ability_scores(
         scores=input_scores.copy()
     )
 
@@ -71,7 +71,7 @@ def test_generate_rolled_ability_scores_rejects_non_numeric(monkeypatch):
 
     monkeypatch.setattr("builtins.input", lambda _: next(inputs))
 
-    result = pf_app.character.assign_ability_scores.generate_rolled_ability_scores(
+    result = pf_app.ability_score_allocation.assign_ability_scores.generate_rolled_ability_scores(
         scores=input_scores.copy()
     )
 
